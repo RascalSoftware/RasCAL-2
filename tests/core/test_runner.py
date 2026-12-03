@@ -118,13 +118,13 @@ def test_run(display):
     engine_output = Queue()
     args_queue = Queue()
     msg_queue = Queue()
-    plot_queue = []
+    plot_list = []
     args_queue.put((make_rat_input(), display, os.getcwd(), False))
     go_event, exit_event = (Event(), Event())
     go_event.set()
     go_event.clear = lambda: exit_event.set()
     with patch("rascal2.core.runner.init_matlab_engine"), patch("rascal2.core.runner.stop_matlab_engine"):
-        run(queue, args_queue, msg_queue, plot_queue, go_event, exit_event, engine_ready, engine_output)
+        run(queue, args_queue, msg_queue, plot_list, go_event, exit_event, engine_ready, engine_output)
 
     main_display = [
         0.2,
@@ -170,12 +170,12 @@ def test_run_error():
         engine_output = Queue()
         args_queue = Queue()
         msg_queue = Queue()
-        plot_queue = []
+        plot_list = []
         args_queue.put((make_rat_input(), True, os.getcwd(), False))
         go_event, exit_event = (Event(), Event())
         go_event.set()
         go_event.clear = lambda: exit_event.set()
-        run(queue, args_queue, msg_queue, plot_queue, go_event, exit_event, engine_ready, engine_output)
+        run(queue, args_queue, msg_queue, plot_list, go_event, exit_event, engine_ready, engine_output)
 
     queue.put(None)
     queue_contents = list(iter(queue.get, None))
@@ -205,7 +205,7 @@ def test_run_examples(example):
     queue = Queue()
     args_queue = Queue()
     args_queue.put((rat_inputs, False, os.getcwd(), False))
-    plot_queue = []
+    plot_list = []
     msg_queue = Queue()
     engine_ready = Queue()
     engine_output = Queue()
@@ -213,7 +213,7 @@ def test_run_examples(example):
     go_event.set()
     go_event.clear = lambda: exit_event.set()
     with patch("rascal2.core.runner.init_matlab_engine"), patch("rascal2.core.runner.stop_matlab_engine"):
-        run(queue, args_queue, msg_queue, plot_queue, go_event, exit_event, engine_ready, engine_output)
+        run(queue, args_queue, msg_queue, plot_list, go_event, exit_event, engine_ready, engine_output)
 
     output = queue.get()
 
